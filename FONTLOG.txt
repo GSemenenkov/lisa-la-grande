@@ -1,0 +1,26 @@
+FONTLOG for Lisa la Grande
+
+Grigoriy Semenenkov (@GSemenenkov) redesigned and extended the Latin
+alphabet, designed the Cyrillic and developed the OpenType features.
+
+Lisa la Grande is based on Fredericka the Great, a display typeface
+designed by Crystal Kluge for Tart Workshop.
+Original copyright (c) 2011, Tart Workshop (a DBA of Font Diner, Inc).
+Fredericka the Great is a trademark of Font Diner, Inc DBA Tart Workshop.
+Reserved Font Name of the original font: Fredericka the Great.
+
+Project: https://github.com/GSemenenkov/lisa-la-grande
+License: SIL Open Font License 1.1. See OFL.txt.
+
+1.0.0   First public edition   (font version 1.000)
+- Extended Fredericka the Great 1.001 to six Cyrillic alphabets and
+  all of Latin Extended-A. Added 15 combining marks and more symbols.
+- Reworked outlines and advances for all 52 letters A-Z and a-z.
+- Revised the numerals, serifs and pencil hatching.
+- Refined the left stroke below the serif of lowercase y, including
+  accented forms and the Cyrillic letter у that share its outline.
+- Added OpenType positioning, ligatures, fractions, case forms, tabular
+  figures and contextual alternates. Added legacy kerning to the TTF.
+- Included an interactive specimen in 22 languages with animated
+  lettering, pangrams, alphabets and a Unicode character explorer.
+- Development and testing included AI-assisted tools.
