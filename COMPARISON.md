@@ -1,6 +1,6 @@
 # Lisa la Grande and Fredericka the Great · Сравнение
 
-[Interactive specimen](https://gsemenenkov.github.io/lisa-la-grande/?lang=en#compare) · [Сравнить свой текст](https://gsemenenkov.github.io/lisa-la-grande/?lang=ru#compare)
+[Interactive specimen](https://gsemenenkov.github.io/lisa-la-grande/?lang=en#compare) · [Сравнить свой текст](https://gsemenenkov.github.io/lisa-la-grande/ru.html#compare)
 
 ![Comparison of COFFEE, HILL and 3, set in each font at 68 pt](docs/comparison.png)
 
@@ -18,16 +18,20 @@ The original *Fredericka the Great* by Crystal Kluge has fine, open pencil strok
 
 ## Repertoire · Состав
 
-| Metric / Параметр | Fredericka 1.001 | Lisa 1.0.0 |
+| Metric / Параметр | Fredericka 1.001 | Lisa 1.1.0 |
 | --- | ---: | ---: |
-| Glyphs / Глифы | 229 | 567 |
+| Glyph records in TTF / Записи глифов TTF | 229 | 2 306 |
 | Mapped Unicode code points / Символы Unicode | 226 | 503 |
 | Latin Extended-A | 10 / 128 | 128 / 128 |
 | Cyrillic / Кириллица U+0400–04FF | 0 | 98 |
 | Combining marks / Знаки U+0300–036F | 0 | 15 |
 | Legacy kerning pairs / Пары kern в TTF | 0 | 57 398 |
 | GSUB + GPOS | — | ✓ |
-| TTF size / Размер TTF | 484 664 B | 1 529 016 B |
+| TTF size / Размер TTF | 484 664 B | 2 289 624 B |
+
+**Living Pencil.** 373 letters and digits have three distinct drawings each. The desktop font uses 986 extra internal components to share contours. The TTF has 2,306 glyph records, the full WOFF2 has 1,320 and [WOFF2 Compact](docs/fonts/LisalaGrande-Regular-Compact.woff2) has 529. All three map the same 503 Unicode characters. Compact omits `calt` and the extra drawings. To preview it in the tester, turn off contextual alternates.
+
+**Живая штриховка.** У 373 букв и цифр по три рисунка. В настольном файле 986 внутренних компонентов позволяют повторно использовать общие контуры. В TTF хранится 2 306 записей глифов, в полном WOFF2 — 1 320, в WOFF2 Compact — 529. Все три файла поддерживают одни и те же 503 символа Unicode. В Compact исключены `calt` и дополнительные рисунки для этой функции. Чтобы увидеть результат в сравнении, выключите чередование штриховки.
 
 Lisa retains all 226 original code points and adds 277. The larger file includes extra outlines and layout tables. Only the desktop TTF carries legacy kerning. The WOFF2 uses GPOS.
 
@@ -51,14 +55,14 @@ Lisa retains all 226 original code points and adds 277. The larger file includes
 
 ## Measurement notes · Методика
 
-Files are the project’s original Fredericka Regular 1.001 and Lisa la Grande Regular 1.000. Results apply to these files. Unicode counts come from the best cmap, glyph counts from maxp. Both use 1,024 units per em. HarfBuzz shapes each word with default settings. Advance = sum of x advances × 96 / 1,024. No tracking or synthetic bold. Pair testing disables standard ligatures in both runs and changes only kern. Displayed widths are rounded to two decimals, half up. Screen rendering may round differently.
+Files are the project’s original Fredericka Regular 1.001 and Lisa la Grande Regular 1.100. Results apply to these files. Unicode counts come from the best cmap, glyph counts from maxp. Both use 1,024 units per em. HarfBuzz shapes each word with default settings. Advance = sum of x advances × 96 / 1,024. No tracking or synthetic bold. Pair testing disables standard ligatures in both runs and changes only kern. Displayed widths are rounded to two decimals, half up. Screen rendering may round differently.
 
 Проверены именно указанные файлы. Число символов взято из cmap, число глифов из maxp. Ширина — сумма шагов глифов после набора в HarfBuzz при 96 px, без трекинга и искусственного утолщения. В тесте пар функция liga отключена в обоих режимах, меняется только kern. Ширина набора не равна ширине видимого контура.
 
 ```text
 SHA-256
 5a98e88eaa06288c4c55df2e85d611fff36c23dee770c9babcba12bef922676a  FrederickatheGreat-Regular.ttf
-6e755feed7ed57711ba778a77079cf6c7b1da93f2df6638138c75062d1f7ddf3  LisalaGrande-Regular.ttf
+4f0a6d1dfc34a00b4a5042fb9aaa391a2fa747bd4557d829f881edbe4ce665db  LisalaGrande-Regular.ttf
 ```
 
 [Original design and license](OFL.txt) · [Font history](FONTLOG.txt) · [English](README.md) · [Русский](README.ru.md)

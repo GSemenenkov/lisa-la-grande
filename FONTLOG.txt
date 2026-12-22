@@ -12,6 +12,26 @@ Reserved Font Name of the original font: Fredericka the Great.
 Project: https://github.com/GSemenenkov/lisa-la-grande
 License: SIL Open Font License 1.1. See OFL.txt.
 
+1.1.0   Living Pencil   (font version 1.100)
+- Expanded contextual alternates from 36 characters with two drawings
+  to 373 Latin and Cyrillic letters and digits with three drawings each.
+- Contextual alternates (calt) now vary repeat hatching within a span
+  of eight positions. The fourth consecutive occurrence starts the cycle
+  again. The result is deterministic.
+- Refined the pencil strokes of the second Z and 2.
+- Kept the family and PostScript names of the full fonts. All builds
+  retain the 503 Unicode mappings and advance widths of version 1.0.0.
+- Shared outline components in the TTF. Optimized WOFF2 compression.
+  The TTF includes both legacy and GPOS kerning, the WOFF2 uses GPOS.
+- Added WOFF2 Compact for the web. It keeps the same base drawings
+  and nine OpenType features, omitting only contextual alternates
+  (calt) and their extra glyphs. It has a distinct internal name.
+- Updated the animated specimen in 22 languages. Added a magnifier,
+  a hatching switch and a gallery of eight designs. The bilingual
+  PDF specimen now includes all eight designs on two pages.
+- Prepared separate HTML versions for the 22 interface languages.
+  Added an XML sitemap and structured font and author details.
+
 1.0.0   First public edition   (font version 1.000)
 - Extended Fredericka the Great 1.001 to six Cyrillic alphabets and
   all of Latin Extended-A. Added 15 combining marks and more symbols.
