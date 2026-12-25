@@ -353,6 +353,7 @@ function lettering(){
      strokes.push(s)
    }
  }
+ const first=strokes[0],nibWidth=Number(first.p.getAttribute('stroke-width'))
  function resize(){
    const width=title.getBoundingClientRect().width
    scale=Math.min(5.2,Math.max(3.8,25*title.viewBox.baseVal.width/(width*100)))
@@ -369,11 +370,13 @@ function lettering(){
  function finish(){
    cancelAnimationFrame(frame);frame=0
    pencil.setAttribute('opacity',0)
+   first.p.style.strokeWidth=''
    for(const {ink} of letters){ink.removeAttribute('mask');ink.style.visibility=''}
    caption(false)
  }
- function drawWord(){
-   let origin,index=0
+ function drawWord(auto=false){
+   const queuedAt=performance.now(),approach=auto?215:155,ramp=180
+   let previous=null,elapsed=0,index=0,steady=0
    resize()
    for(const {ink,mask} of letters){
      ink.style.visibility='hidden'
@@ -384,12 +387,44 @@ function lettering(){
      p.setAttribute('stroke-dasharray',length+2)
      p.setAttribute('stroke-dashoffset',length+1)
    }
-   tip(strokes[0].start)
-   pencil.setAttribute('opacity',1)
+   pencil.setAttribute('opacity',0)
+   first.p.style.strokeWidth='0'
    caption(true)
+   // Let the locale, fonts and layout settle before the first visible frame.
+   // Do not wait indefinitely for a slow font or a busy device.
+   function prepare(now){
+     const busy=document.readyState==='loading'||document.fonts?.status==='loading'
+     steady=!busy&&previous!==null&&now-previous<=40?steady+1:0
+     previous=now
+     if(steady<2&&performance.now()-queuedAt<750){
+       frame=requestAnimationFrame(prepare)
+       return
+     }
+     if(location.hash||title.getBoundingClientRect().bottom<=0){finish();return}
+     resize()
+     previous=null
+     frame=requestAnimationFrame(tick)
+   }
    function tick(now){
-     origin??=now
-     const time=(now-origin)*clock/duration
+     // Resume at the nib after a delayed frame, never jump across a stroke.
+     if(previous!==null)elapsed+=Math.min(Math.max(0,now-previous),elapsed<approach+800?25:40)
+     previous=now
+     if(elapsed<approach){
+       const u=elapsed/approach,fade=u*u*(3-2*u),lift=(1-fade)*scale*25
+       tip({x:first.start.x+lift*.82,y:first.start.y},lift)
+       pencil.setAttribute('opacity',fade)
+       frame=requestAnimationFrame(tick)
+       return
+     }
+     const ms=elapsed-approach
+     // Ease in from rest, preserving the seven-second drawing time.
+     const progress=ms<ramp?ms*ms/(2*ramp):ms-ramp/2
+     const time=progress*clock/(duration-ramp/2)
+     if(index===0){
+       pencil.setAttribute('opacity',1)
+       // A full round cap at zero distance would flash a spot before the L.
+       first.p.style.strokeWidth=ms<95?String(nibWidth*(ms/95)):''
+     }
      if(time>=clock){finish();return}
      // Finalize crossed strokes even when frames are skipped.
      while(index<strokes.length&&time>=strokes[index].stop){
@@ -414,14 +449,14 @@ function lettering(){
      }
      frame=requestAnimationFrame(tick)
    }
-   frame=requestAnimationFrame(tick)
+   frame=requestAnimationFrame(auto?prepare:tick)
  }
  button.hidden=false
  button.onclick=()=>frame?finish():drawWord()
  reduce.addEventListener('change',()=>{if(reduce.matches)finish()})
  window.addEventListener('resize',resize)
  window.addEventListener('beforeprint',finish)
- if(!reduce.matches&&title.getBoundingClientRect().bottom>0&&!location.hash)drawWord()
+ if(!reduce.matches&&title.getBoundingClientRect().bottom>0&&!location.hash)drawWord(true)
  else finish()
  document.documentElement.classList.remove('pending-title')
  return ()=>caption(!!frame)
