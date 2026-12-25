@@ -345,7 +345,9 @@ function lettering(){
        last.lift=Math.min(49,dist*.083)
      }
      const begin=clock
-     clock+=length*.162+Math.sqrt(length)*.7+7
+     // Give the full-width downstroke time to reveal the graphite detail.
+     const weight=p.getAttribute('stroke-linecap')==='butt'?2.8:1
+     clock+=(length*.162+Math.sqrt(length)*.7+7)*weight
      const s={p,length,begin,stop:clock,point,start,end,letter}
      letter.last=s
      strokes.push(s)
