@@ -183,6 +183,22 @@ function picker(select,key){
    menu.append(filters)
  }
  menu.append(choices)
+ // Keep real links in the DOM even while the menu is closed. The
+ // single-file offline specimen has no separate language pages.
+ const links=language&&document.querySelector('details.language-links')
+ const anchors=new Map()
+ if(links){
+   for(const a of links.querySelectorAll('a[hreflang]')){
+     if(a.lang==='en'){
+       // An explicit English choice must override automatic detection.
+       a.href=location.protocol==='file:'?'./index.html?lang=en':'./?lang=en'
+     }
+     a.tabIndex=-1
+     anchors.set(a.lang,a)
+     choices.append(a)
+   }
+   links.remove()
+ }
  trigger.setAttribute('aria-controls',samples?menu.id:choices.id)
  let active=-1,groupName='',prefix='',at=0,rows=[]
  const groups=['pangs','alphabets','details']
@@ -241,7 +257,9 @@ function picker(select,key){
      options.sort((a,b)=>priority(a)-priority(b))
    }
    rows=options.map((o,i)=>{
-     const row=make('div','entry')
+     const row=anchors.get(o.value)||make('div')
+     row.className='entry'
+     row.replaceChildren()
      row.lang=o.lang||lang;row.id=select.id+'-'+o.value;row.dataset.value=o.value
      row.setAttribute('role','option')
      row.setAttribute('aria-selected',String(o.selected))
@@ -255,7 +273,13 @@ function picker(select,key){
      }else row.append(make('span','',o.textContent))
      row.insertAdjacentHTML('beforeend','<svg class="icon" aria-hidden="true"><use href="#tick"/></svg>')
      row.onpointermove=e=>{if(e.pointerType==='mouse'&&active!==i)point(i,false)}
-     row.onclick=()=>pick(o.value)
+     row.onclick=e=>{
+       if(row.tagName==='A'){
+         if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+         e.preventDefault()
+       }
+       pick(o.value)
+     }
      choices.append(row)
      return row
    })
