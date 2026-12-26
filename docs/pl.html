@@ -48,7 +48,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  window.addEventListener('load',()=>document.documentElement.classList.remove('pending-title'),{once:true})
 }
 </script>
-<link rel="stylesheet" href="./specimen.css?v=c1a74c2636e7">
+<link rel="stylesheet" href="./specimen.css?v=89de5ff78a8d">
 <noscript><style>nav,#compare,#characters,#gallery .gallery110,#gallery .pager110,#wordBar,#hatching .tools110,#bigLine .icon,#scripts input,.demo-intro .tip{display:none}#bigLine{pointer-events:none}details.language-links{margin:1em 0}details.language-links a{display:inline-block;padding:4px 10px 4px 0}</style></noscript>
 </head>
 <body>
@@ -68,7 +68,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <header class="row">
  <span class="small stamp"><svg aria-hidden="true" viewBox="-24 -24 48 48" fill="currentColor"><path id="ray" d="M0 -3L-2 -8L0 -23L2 -8Z M-1 -3L-6 -6L-9 -16L-3 -8Z"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(240)"/><use href="#ray" transform="rotate(300)"/></svg> Regular &nbsp; / &nbsp; 1.1.0</span>
 <nav>
-<a href="#hatching" data-k="navLive">Szrafowanie</a><a href="#compare" data-k="compare">Porównanie</a><a href="#characters" data-k="chars">Znaki</a><a href="#scripts" data-k="features">Funkcje</a><a href="#gallery" data-k="gallery">Galeria</a><a href="#files" data-k="files">Pobierz</a>
+<a href="#hatching" data-k="navLive">Szrafowanie</a><a href="#compare" data-k="compare">Porównanie</a><a href="#characters" data-k="chars">Znaki</a><a href="#scripts" data-k="features">Funkcje</a><a href="#gallery" data-k="gallery">Galeria</a><a href="#story" data-k="navStory">Historia</a><a href="#files" data-k="files">Pobierz</a>
 <select id="locale" aria-label="Język"></select>
 </nav>
 </header>
@@ -241,6 +241,23 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <div id="artBig" class="window110" tabindex="0"><div class="plane110"></div></div>
 <div id="typeBig"><label><span data-k="calt">Warianty kreskowania</span><input type="checkbox" role="switch" id="bigSwitch" checked></label><div id="reading110" class="window110" tabindex="0"><svg viewBox="0 0 1100 250" class="type"><text id="enlarged" x="550" y="183" font-size="198" text-anchor="middle"></text></svg></div><div id="magnifyBar"></div></div>
 </dialog>
+<section id="story" aria-labelledby="story-title">
+ <div class="flourish" aria-hidden="true"><svg viewBox="0 0 110 32"><use href="#scrollwork"/></svg><i></i><svg viewBox="0 0 110 32"><use href="#scrollwork"/></svg></div>
+ <div class="story-layout">
+  <div class="story-copy">
+   <h2 id="story-title" data-k="storyTitle">Jak powstała Lisa la Grande</h2>
+   <p data-k="storyApp">Tworzę Foregazer, „system operacyjny do życia”. Chcę, żeby jedna aplikacja zastąpiła cały zestaw narzędzi do zarządzania czasem, zadaniami i pomysłami. Przy całym bogactwie funkcji powinna pozostać prosta w obsłudze i piękna w każdym szczególe, aż po kształt każdej litery.</p>
+   <p data-k="storyFont">To właśnie dla niej zacząłem rysować litery kroju Lisa la Grande.</p>
+   <p data-k="storyScripts">Za punkt wyjścia posłużył mi krój Fredericka the Great autorstwa Crystal Kluge. Przeprojektowałem litery łacińskie i narysowałem cyrylicę. Francuskie Hirondelle i ukraińskie „Ластівка” to dwie nazwy tego samego ptaka. Chciałem, żeby oba słowa wyglądały tak, jakby napisano je tym samym ołówkiem.</p>
+   <p data-k="storySharing">Z czasem krój stał się samodzielnym projektem i postanowiłem podzielić się nim ze wszystkimi.</p>
+   <p class="story-author" lang="en">Grigoriy Semenenkov</p>
+  </div>
+  <figure class="story-bird">
+   <img src="./swallow.webp" width="936" height="624" alt="" loading="lazy" decoding="async">
+   <figcaption class="type"><span lang="fr">Hirondelle</span><span lang="uk">Ластівка</span></figcaption>
+  </figure>
+ </div>
+</section>
 <section id="files">
  <div class="flourish" aria-hidden="true"><svg viewBox="0 0 110 32"><use href="#scrollwork"/></svg><i></i><svg viewBox="0 0 110 32"><use href="#scrollwork"/></svg></div>
  <h2 data-k="files">Pobierz</h2>
@@ -461,6 +478,6 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details>
 </footer>
-<script src="./specimen.js?v=e3f81b0759e9"></script>
+<script src="./specimen.js?v=505655b3f65a"></script>
 </body>
 </html>
